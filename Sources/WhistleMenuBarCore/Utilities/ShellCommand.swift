@@ -165,9 +165,6 @@ public final class ShellCommand: CommandRunning {
             under: home.appendingPathComponent(".nvm/versions/node"),
             suffix: "bin"
         ))
-        paths.append(contentsOf: immediateBinDirectories(
-            under: home.appendingPathComponent(".local/state/fnm_multishells")
-        ))
 
         return paths.filter { path in
             var isDirectory: ObjCBool = false
@@ -184,17 +181,6 @@ public final class ShellCommand: CommandRunning {
         }
 
         return versions.map { $0.appendingPathComponent(suffix).path }
-    }
-
-    private static func immediateBinDirectories(under baseURL: URL) -> [String] {
-        guard let entries = try? FileManager.default.contentsOfDirectory(
-            at: baseURL,
-            includingPropertiesForKeys: nil
-        ) else {
-            return []
-        }
-
-        return entries.map { $0.appendingPathComponent("bin").path }
     }
 }
 
